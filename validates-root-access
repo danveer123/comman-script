@@ -1,0 +1,23 @@
+#!/bin/bash
+
+
+SCRIPT_PATH="./user-utils.sh"
+
+if [[ -f "$SCRIPT_PATH" ]];then
+	source "$SCRIPT_PATH"
+else
+    echo "Error: $SCRIPT_PATH not found"
+    exit 1
+fi
+
+
+#validate root user 
+user_uid=$(id -u "$input")
+if [[ $user_uid -gt 0 ]] 
+then
+	echo "Not root user, user uid is $user_uid"
+else
+	echo "Welcome root user"
+fi
+
+
